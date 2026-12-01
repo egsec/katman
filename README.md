@@ -1,256 +1,255 @@
+[English](README.md) · [Türkçe](README.tr.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [한국어](README.ko.md)
+
 # Katman
 
-Herhangi bir web sayfasını (ya da sayfadaki tek bir öğeyi) yakalayıp **katmanlı,
-yapılandırılmış tasarım verisine** (`katman.design/1` JSON) dönüştüren Chrome eklentisi.
-Yakalanan veri eklentinin görüntüleyicisinde yeniden çizilir, incelenir ve JSON /
-token CSS olarak dışa aktarılır.
+A Chrome extension that captures any web page (or a single element on the page) and turns it into
+**layered, structured design data** (`katman.design/1` JSON). The captured data is redrawn in the
+extension's viewer, inspected, and exported as JSON / token CSS.
 
-`html.to.design` (0.0.208) eklentisinin REA ile incelenen "sayfayı yakala → tasarım
-verisi" özelliğinden esinlenmiştir; kod sıfırdan yazılmıştır.
+It is inspired by the "capture page → design data" feature of the `html.to.design` (0.0.208) extension, which was examined with REA; the code is written from scratch.
 
-## Kurulum
+## Installation
 
-1. `chrome://extensions` → sağ üstten **Geliştirici modu**nu aç.
-2. **Paketlenmemiş öğe yükle** → bu `katman/` klasörünü seç.
-3. Araç çubuğundaki Katman simgesine tıkla.
+1. Go to `chrome://extensions` → turn on **Developer mode** at the top right.
+2. **Load unpacked** → select this `katman/` folder.
+3. Click the Katman icon in the toolbar.
 
-## Kullanım
+## Usage
 
-Katman'ın ana işi **siteyi klonlamak**:
+Katman's main job is **cloning a site**:
 
-1. Klonlamak istediğiniz sitede Katman simgesine tıklayın.
-2. **Bu sayfayı klonla** (`Alt+Shift+C`). Popup adımları canlı gösterir (15–30 sn). Kapatırsanız iş arka planda sürer.
-3. Klon yeni sekmede açılır:
-   - **Sonuç:** orijinale yüzde kaç benzediği; masaüstü, tablet ve telefon için ayrı ayrı.
-   - **Bu klonla ne yapabilirsiniz?**
-     - *Çevrimdışı kopya* (ZIP).
-     - *Düzenlenebilir koda çevir* (teknoloji seçimi ve Claude Code komutu).
-   - **Görünümler:** yan yana, kaydırarak karşılaştır, farkları göster, canlı klon.
-   - **Ayrıntılar** (katlanmış): farklar, tasarım özeti, dosyalar ve sınırlar.
+1. Click the Katman icon on the site you want to clone.
+2. **Bu sayfayı klonla** (Clone this page) (`Alt+Shift+C`). The popup shows the steps live (15–30 s). If you close it, the job keeps running in the background.
+3. The clone opens in a new tab:
+   - **Sonuç** (Result): how much it resembles the original, as a percentage; separately for desktop, tablet and phone.
+   - **Bu klonla ne yapabilirsiniz?** (What can you do with this clone?)
+     - *Çevrimdışı kopya* (Offline copy) (ZIP).
+     - *Düzenlenebilir koda çevir* (Convert to editable code) (technology choice and Claude Code command).
+   - **Görünümler** (Views): side by side, swipe to compare, show differences, live clone.
+   - **Ayrıntılar** (Details) (collapsed): differences, design summary, files and limits.
 
-Popup'taki **Klonlarım** listesi eski klonları puanlarıyla gösterir.
+The **Klonlarım** (My clones) list in the popup shows old clones with their scores.
 
-### Gelişmiş araçlar
+### Advanced tools
 
-Popup'ın altındaki katlanmış **Gelişmiş araçlar** bölümünde, klonlama için gerekmeyen eski
-araçlar durur:
+The collapsed **Gelişmiş araçlar** (Advanced tools) section at the bottom of the popup holds the older
+tools that are not needed for cloning:
 
-| Eylem | Popup | Kısayol |
+| Action | Popup | Shortcut |
 | --- | --- | --- |
-| Tasarım verisi: tüm sayfa | **Tasarım verisi: tüm sayfa** | `Alt+Shift+K` |
-| Tasarım verisi: bir öğe seç | **Tasarım verisi: bir öğe seç** → öğeye tıkla (`↑`/`↓` üst/alt öğe, `Enter` onayla, `Esc` iptal) | `Alt+Shift+L` |
-| Animasyonları kaydet / durdur | **Animasyonları kaydet** → sayfada gezin → **Kaydı durdur** (ya da sayfadaki ■ Durdur) | `Alt+Shift+M` |
+| Design data: whole page | **Tasarım verisi: tüm sayfa** (Design data: whole page) | `Alt+Shift+K` |
+| Design data: pick an element | **Tasarım verisi: bir öğe seç** (Design data: pick an element) → click the element (`↑`/`↓` parent/child element, `Enter` confirm, `Esc` cancel) | `Alt+Shift+L` |
+| Record / stop animations | **Animasyonları kaydet** (Record animations) → browse the page → **Kaydı durdur** (Stop recording) (or ■ Durdur (Stop) on the page) | `Alt+Shift+M` |
 
-Yakalama bitince görüntüleyici yeni sekmede açılır:
+When the capture finishes, the viewer opens in a new tab:
 
-- **Katmanlar** ağacı (arama/filtre), tuvalde tıklayarak seçim, `Ctrl/⌘ + tekerlek` ile yakınlaştırma
-- **Özellikler**: konum, boyut, dolgular, kenarlık, köşe, efektler, auto-layout, metin stili, ham JSON
-- **Token'lar**: en çok kullanılan renkler, tipografi, köşe yarıçapları, boşluklar, gölgeler
-- **Aslıyla karşılaştır**: yakalama anındaki ekran görüntüsünü üstüne bindirir (tüm sayfa modunda)
-- **JSON indir** / **Token CSS** (`:root { --color-1: … }`)
-- Daha önce indirilmiş bir `.json` dosyası görüntüleyiciye sürüklenip açılabilir.
+- **Layers** tree (search/filter), selection by clicking on the canvas, zoom with `Ctrl/⌘ + wheel`
+- **Properties**: position, size, fills, border, corners, effects, auto-layout, text style, raw JSON
+- **Tokens**: most used colors, typography, corner radii, spacing, shadows
+- **Compare with original**: overlays the screenshot taken at capture time (in whole-page mode)
+- **Download JSON** / **Token CSS** (`:root { --color-1: … }`)
+- A previously downloaded `.json` file can be dragged into the viewer to open it.
 
-Seçenekler (popup):
+Options (popup):
 
-- *Önce sayfayı kaydır*: tembel yüklenen içeriği tetiklemek için sayfayı sonuna kadar kaydırır.
-- *Görselleri JSON'a göm*: aynı kökenli, `data:` ve `blob:` görselleri base64 olarak gömer.
-- *Başka alan adlarındaki görselleri de indir*: isteğe bağlı `<all_urls>` iznini ister ve
-  CDN görsellerini de arka planda indirip gömer. Bu izin verilmezse görseller URL olarak kalır.
-- *Hareket kaydında sekme videosunu da al*: `tabCapture` + offscreen belgesiyle sekmenin WebM
-  videosunu kaydeder (varsayılan açık).
+- *Scroll the page first*: scrolls the page to the end to trigger lazy-loaded content.
+- *Embed images in the JSON*: embeds same-origin, `data:` and `blob:` images as base64.
+- *Also download images from other domains*: asks for the optional `<all_urls>` permission and
+  also downloads and embeds CDN images in the background. If this permission is not granted, images stay as URLs.
+- *Also capture tab video during motion recording*: records the tab's WebM video with `tabCapture` + an offscreen document
+  (on by default).
 
-## Hareket kaydı
+## Motion recording
 
-Fareyle ilerleyen, kaydırmayla oynayan sitelerin (ör. landonorris.com: GSAP + ScrollTrigger,
-Lenis, Three.js, Rive) animasyonlarını çıkarmak için. Kayıt en fazla 60 sn sürer; sayfanın sağ
-altında süre ve **■ Durdur** düğmesi görünür (bu düğme videoda da görünür).
+For extracting the animations of sites that follow the mouse and play with scrolling (e.g. landonorris.com: GSAP + ScrollTrigger,
+Lenis, Three.js, Rive). A recording lasts at most 60 s; the duration and a **■ Durdur** (Stop) button appear at the bottom
+right of the page (this button is also visible in the video).
 
-Kayıt boyunca toplananlar (`doc.motion`, `katman.motion/1`):
+What is collected during the recording (`doc.motion`, `katman.motion/1`):
 
-- **Girdiler**: fare konumu, tıklamalar, tekerlek, kaydırma, imlecin altındaki katman. Klavye kaydedilmez.
-- **Öğe izleri**: hareket eden her öğenin kutu merkezi, boyutu, dönüşüm matrisi (a, b, c, d),
-  opaklığı ve `clip-path`/`filter`/renk değişimleri (~30 fps, yalnızca değiştiğinde). Aday öğeler:
-  `transform`'u, `fixed`/`sticky` konumu ya da `will-change`'i olanlar, CSS animasyonu çalışanlar,
-  GSAP'in denetledikleri ve kayıt sırasında `style`/`class`'ı değişenler.
-- **CSS / WAAPI**: `document.getAnimations()` ile tüm animasyon ve geçişler; keyframe'ler, zamanlama,
-  scroll/view-timeline; okunabiliyorsa `@keyframes` kaynağı.
-- **GSAP** (sayfanın MAIN dünyasından, `content/main-probe.js`): tüm tween/timeline'lar, ScrollTrigger'lar
-  (tetikleyici, start/end, scrub, pin), kayıt sırasında açılan tween'ler (fareyle tetiklenen `gsap.to`
-  çağrıları, sayılarıyla) ve `_gsap` önbelleğinden GSAP hedefleri. `window.gsap` yoksa (paketlenmiş
-  siteler) global değerlerdeki bir ScrollTrigger/tween örneğinden kök zaman çizelgesine çıkılır.
-- **Lenis** ayarları, **Lottie** animasyonlarının JSON verisi, **canvas**'lar (Rive/WebGL tahmini ve
-  üst öğelerdeki `data-rive-*` yapılandırması).
-- **Dosyalar**: `.riv`, `.glb/.gltf`, HDR, KTX2, Draco, Lottie, Spline, video, wasm, betik ve stil
-  dosyaları. Görüntüleyiciden tek tek ya da toplu indirilir (`İndirilenler/katman/<alan adı>/`).
-- **Sekme videosu**: canvas/WebGL/Rive içeriği DOM'dan yeniden üretilemediği için görüntüleyicide
-  viewport çerçevesine oturtulup zaman çizelgesiyle eşzamanlı oynatılır; `.webm` olarak indirilebilir.
+- **Inputs**: mouse position, clicks, wheel, scroll, the layer under the cursor. The keyboard is not recorded.
+- **Element traces**: for every moving element, its box center, size, transform matrix (a, b, c, d),
+  opacity, and `clip-path`/`filter`/color changes (~30 fps, only when changed). Candidate elements:
+  those with a `transform`, `fixed`/`sticky` positioning or `will-change`, those running a CSS animation,
+  those controlled by GSAP, and those whose `style`/`class` changes during the recording.
+- **CSS / WAAPI**: all animations and transitions via `document.getAnimations()`; keyframes, timing,
+  scroll/view-timeline; the `@keyframes` source if it is readable.
+- **GSAP** (from the page's MAIN world, `content/main-probe.js`): all tweens/timelines, ScrollTriggers
+  (trigger, start/end, scrub, pin), tweens opened during the recording (mouse-triggered `gsap.to`
+  calls, with their counts) and GSAP targets from the `_gsap` cache. If `window.gsap` is missing (bundled
+  sites), the root timeline is reached from a ScrollTrigger/tween instance found in global values.
+- **Lenis** settings, the JSON data of **Lottie** animations, **canvas**es (Rive/WebGL guess and
+  the `data-rive-*` configuration on parent elements).
+- **Files**: `.riv`, `.glb/.gltf`, HDR, KTX2, Draco, Lottie, Spline, video, wasm, script and style
+  files. They are downloaded from the viewer one by one or in bulk (`Downloads/katman/<domain>/`).
+- **Tab video**: since canvas/WebGL/Rive content cannot be reproduced from the DOM, it is fitted to the
+  viewport frame in the viewer and played in sync with the timeline; it can be downloaded as `.webm`.
 
-Görüntüleyicide alt kısımda **zaman çizelgesi** (oynat/duraklat `Boşluk`, hız, imleç izi, viewport
-takibi, video) ve **Hareket** sekmesi açılır. İzler katmanlar üzerinde yeniden oynatılır. Her öğe
-için hareketin neye bağlı olduğu analiz edilir (`viewer/motion.js`): fare x/y (gecikme ve px/px oranıyla,
-ör. lerp ile takip), kaydırma (paralaks oranı), ekrana sabit (fixed/sticky/pin), doğrusal olmayan
-kaydırma/fare, kaydırmayla tetiklenen, üzerine gelme, tıklama ya da kendiliğinden (zaman). Konum,
-en yakın izlenen ataya göre ölçülür; yalnızca atasıyla birlikte kayan çocuklar ayrıca listelenmez.
+In the viewer, a **timeline** (play/pause `Space`, speed, cursor trace, viewport
+tracking, video) and a **Motion** tab open at the bottom. The traces are replayed on the layers. For each element,
+what the motion depends on is analyzed (`viewer/motion.js`): mouse x/y (with lag and px/px ratio,
+e.g. following with lerp), scroll (parallax ratio), fixed to the screen (fixed/sticky/pin), nonlinear
+scroll/mouse, triggered by scrolling, hover, click, or on its own (time). Position
+is measured relative to the nearest tracked ancestor; children that only move together with their ancestor are not listed separately.
 
-## Siteyi klonla (yapay zekâsız)
+## Clone the site (without AI)
 
-Sayfayı, internet olmadan da açılan **birebir bir kopyaya** çevirir ve kopyanın orijinale
-ne kadar benzediğini ölçer. Yapay zekâ kullanmaz; her şey tarayıcıda, yerelde olur.
+Turns the page into an **exact copy** that also opens without internet, and measures how much
+the copy resembles the original. It uses no AI; everything happens locally in the browser.
 
-Craft Anything'in (0.6.1, MIT OR Apache-2.0) "web sitesini yeniden yap" akışı incelenerek
-tasarlandı. Craft orijinali ölçüp (yakalama paketi), kodu yapay zekâya yeniden yazdırıp,
-sonra kopyayı aynı yöntemle yeniden ölçerek karşılaştırıyor. Katman yeniden yazma adımı
-yerine sayfanın çizilmiş hâlini donduruyor; yakalama paketi ve karşılaştırma aynı mantıkta.
+It was designed by studying Craft Anything's (0.6.1, MIT OR Apache-2.0) "rebuild a website" flow. Craft measures the original (capture bundle), has an AI rewrite the code,
+then re-measures the copy with the same method and compares. Instead of the rewrite step, Katman freezes
+the rendered state of the page; the capture bundle and the comparison follow the same logic.
 
-Akış (`background/clone.js`):
+The flow (`background/clone.js`):
 
-1. **Hazırlık:** Sekmeye `chrome.debugger` bağlanır (sekmenin üstünde "hata ayıklanıyor" çubuğu
-   görünür). Sayfa en fazla 6 sn kaydırılır, tembel yüklenen görseller yüklenir.
-2. **Dondurma (A)** — `content/clone.js`:
-   - `<script>`, `on*` olay işleyicileri, `javascript:` linkleri, CSP/refresh meta'ları atılır.
-   - Sayfanın kendi CSS'i medya sorgularıyla birlikte korunur, böylece klon da ekran genişliğine uyar.
-   - CSS-in-JS ile `insertRule` yapılmış kurallar ve `adoptedStyleSheets` metne dökülür.
-   - Açık ve kapalı (`chrome.dom`) shadow DOM `<template shadowrootmode>` olarak yazılır.
-   - Canvas'lar PNG'ye çevrilir, görseller o an seçili kaynağa (`currentSrc`) sabitlenir.
-   - Form değerleri ve `textarea` içeriği alınmaz.
-3. **Dosyalar:** CSS, font, görsel ve medya dosyaları sırayla şu yollarla indirilir: önce tarayıcı
-   önbelleği (`Page.getResourceContent`), sonra normal `fetch`, en son CORS'a takılmayan
-   `Network.loadNetworkResource`. CSS içindeki `url()` ve `@import`'lar yerel dosya adlarına
-   çevrilir. Sınırlar: dosya başına 30 MB, toplam 300 MB.
-4. **Yakalama paketi (B)** — `lib/clone-scripts.js`: Tasarım özeti çıkarılır: renkler, fontlar,
-   boşluklar, köşeler, gölgeler, `:root` değişkenleri, kırılma noktaları, ana hatlar, linkler
-   ve formlar (değerler hariç). Ardından 1440 / 768 / 390 px genişliklerde
-   (`Emulation.setDeviceMetricsOverride`) her biri için:
-   - düzen ölçülür (sayfa boyu, H1/H2/metin boyutları, her bölümün iç boşluğu, aralığı,
-     içerik sütunu ve satır başına öğe sayısı),
-   - tam sayfa PNG alınır (en fazla 12.000 px),
-   - 1,5 sn sonra ikinci bir görüntüyle kendiliğinden değişen yerler (noise maskesi) bulunur.
-5. **Karşılaştırma (C)** — `lib/compare.js`: Klon `clone/frame.html`'de açılır, aynı genişliklerde
-   aynı betiklerle ölçülür ve görüntüsü alınır. Bunun için kısa süreliğine bir sekme açılıp
-   kapanır. İki puan hesaplanır, kendiliğinden değişen kareler sayılmaz:
-   - **Düzen benzerliği:** ortalama rengi eşleşen 16 px karelerin oranı.
-   - **Algısal benzerlik:** parlaklık üzerinden 8×8 bloklarla SSIM.
+1. **Preparation:** `chrome.debugger` is attached to the tab (a "debugging" bar appears
+   on top of the tab). The page is scrolled for at most 6 s, and lazy-loaded images are loaded.
+2. **Freezing (A)** — `content/clone.js`:
+   - `<script>`, `on*` event handlers, `javascript:` links, CSP/refresh metas are discarded.
+   - The page's own CSS is kept together with its media queries, so the clone also adapts to the screen width.
+   - Rules added with `insertRule` by CSS-in-JS and `adoptedStyleSheets` are dumped to text.
+   - Open and closed (`chrome.dom`) shadow DOM is written out as `<template shadowrootmode>`.
+   - Canvases are converted to PNG, images are pinned to the currently selected source (`currentSrc`).
+   - Form values and `textarea` contents are not taken.
+3. **Files:** CSS, font, image and media files are downloaded in this order of methods: first the browser
+   cache (`Page.getResourceContent`), then a normal `fetch`, and last `Network.loadNetworkResource`, which is not blocked by CORS.
+   `url()` and `@import`s inside CSS are
+   converted to local file names. Limits: 30 MB per file, 300 MB total.
+4. **Capture bundle (B)** — `lib/clone-scripts.js`: A design summary is extracted: colors, fonts,
+   spacing, corners, shadows, `:root` variables, breakpoints, outlines, links
+   and forms (excluding values). Then at widths of 1440 / 768 / 390 px
+   (`Emulation.setDeviceMetricsOverride`), for each one:
+   - the layout is measured (page height, H1/H2/text sizes, each section's padding, gap,
+     content column and number of items per row),
+   - a full-page PNG is taken (at most 12,000 px),
+   - after 1.5 s a second image is taken to find the places that change on their own (noise mask).
+5. **Comparison (C)** — `lib/compare.js`: The clone is opened in `clone/frame.html`, measured with the same scripts
+   at the same widths and a screenshot is taken. For this, a tab is briefly opened
+   and closed. Two scores are computed, and frames that change on their own are not counted:
+   - **Layout similarity:** the share of 16 px squares whose average color matches.
+   - **Perceptual similarity:** SSIM with 8×8 blocks over luminance.
 
-   Ayrıca düzen farkları (yazı boyutu, bölüm sayısı, iç boşluk, sütun sayısı, yükseklik,
-   yatay taşma) ve klonda yüklenemeyen fontlar listelenir.
+   Layout differences (font size, number of sections, padding, number of columns, height,
+   horizontal overflow) and fonts that failed to load in the clone are also listed.
 
-Bitince **klon görüntüleyicisi** (`clone/clone.html`) açılır:
+When finished, the **clone viewer** (`clone/clone.html`) opens:
 
-- Genişliğe göre yan yana / kaydırıcı / fark haritası / canlı klon görünümleri.
-- Genel ve genişlik başına puanlar, farklar listesi, tasarım özeti, sınırlar.
-- **ZIP indir:**
+- Side-by-side / slider / difference map / live clone views by width.
+- Overall and per-width scores, list of differences, design summary, limits.
+- **Download ZIP:**
   ```
-  index.html                  betiksiz, dondurulmuş sayfa (diskten doğrudan açılır)
-  assets/                     CSS, font, görsel, medya
-  README.md                   tasarım özeti, her genişlikte düzen, karşılaştırma
+  index.html                  script-free, frozen page (opens directly from disk)
+  assets/                     CSS, font, image, media
+  README.md                   design summary, layout at each width, comparison
   capture/capture.json        katman.clone/1: design, layouts, screenshots, files, limitations, compare
-  capture/screenshot-<w>.png  orijinal, tam sayfa
-  capture/noise-<w>.png       kendiliğinden değişen yerler (beyaz kareler)
-  capture/clone-<w>.png       klon, tam sayfa
-  capture/compare.json        puanlar ve farklar
+  capture/screenshot-<w>.png  original, full page
+  capture/noise-<w>.png       places that change on their own (white squares)
+  capture/clone-<w>.png       clone, full page
+  capture/compare.json        scores and differences
   ```
-- **Yeniden karşılaştır** ve **Klonu aç** (tam sayfa önizleme).
+- **Yeniden karşılaştır** (Compare again) and **Klonu aç** (Open clone) (full-page preview).
 
-### Canlı çizimler (WebGL kaydedici)
+### Live drawings (WebGL recorder)
 
-Bazı sitelerde başlıklar veya arka planlar resim değildir: JavaScript ve WebGL ile tarayıcıda
-canlı çizilir ve fareye tepki verir. Dondurulmuş klon bunları yalnızca tek bir kare olarak
-saklayabilir. Bu yüzden sayfada canvas varsa klonlama bir adım daha atar
+On some sites, headings or backgrounds are not images: they are drawn live in the browser with
+JavaScript and WebGL and react to the mouse. A frozen clone can only
+keep them as a single frame. So when the page has a canvas, cloning takes one more step
 (`background/webgl.js`, `lib/webgl-hook.js`):
 
-1. Sitenin kodundan önce çalışan bir kanca eklenir ve sayfa **bir kez yeniden yüklenir**. Kanca
-   WebGL'e giden çağrıları değiştirmeden izler:
-   - gölgelendirici (shader) kaynakları,
-   - uniform'lar ve zaman içindeki değerleri,
-   - dokular (görsel, canvas'a yazılmış metin, video),
-   - çizim sayıları ve fare hareketleri.
-2. Çizim yapan, görünür her WebGL canvas'ı için (en fazla 3) fare programla şu konumlara
-   götürülür: dışarıda, orta, sol, sağ, üst, alt. Her konumda canvas'ın görüntüsü ve uniform
-   değerleri alınır. Ayrıca bir hareketten sonra değerlerin nasıl yerleştiği ve fare dururken
-   zamanla değişenler ölçülür.
-3. Yapay zekâsız analiz:
-   - Uniform bileşenleri farenin x/y konumuna doğrusal uydurulur (eğim, sabit, r).
-   - Yumuşatma süresi ve 60 fps'deki lerp katsayısı hesaplanır.
-   - Zamanla değişenlerin saniyedeki artışı bulunur.
-   - Fareyle değişen matrisler (nesne dönüyor/eğiliyor) işaretlenir.
-   - Kütüphane algılanır: Three.js, PixiJS, OGL vb.
+1. A hook that runs before the site's code is injected and the page is **reloaded once**. The hook
+   observes calls going to WebGL without altering them:
+   - shader sources,
+   - uniforms and their values over time,
+   - textures (image, text written to canvas, video),
+   - draw counts and mouse movements.
+2. For every visible WebGL canvas that draws (at most 3), the mouse is moved programmatically to these positions:
+   outside, center, left, right, top, bottom. At each position, the canvas image and uniform
+   values are taken. Also, how values settle after a movement and what changes over time
+   while the mouse is still are measured.
+3. Analysis without AI:
+   - Uniform components are fitted linearly to the mouse x/y position (slope, constant, r).
+   - The smoothing duration and the lerp coefficient at 60 fps are computed.
+   - The per-second increase of values that change over time is found.
+   - Matrices that change with the mouse (an object rotating/tilting) are flagged.
+   - The library is detected: Three.js, PixiJS, OGL, etc.
 
-ZIP'te `capture/webgl/` klasörü:
+The `capture/webgl/` folder in the ZIP:
 
 ```
-README.md               canvas başına: konum, programlar, fareye tepki, yumuşatma, zaman, dokular
-webgl.json              tüm veriler (uniform zaman çizelgesi, örnekler, ilişkiler)
+README.md               per canvas: position, programs, mouse response, smoothing, time, textures
+webgl.json              all data (uniform timeline, samples, relationships)
 shaders/program-N.vert|frag
-textures/texture-N.png  canvas/bitmap dokularının kopyası (görsel dokular assets/ içinde)
-interaction/canvas-N-<konum>.png, canvas-N-time-<i>.png
+textures/texture-N.png  copy of canvas/bitmap textures (image textures are in assets/)
+interaction/canvas-N-<position>.png, canvas-N-time-<i>.png
 ```
 
-Claude Code prompt'una "Canlı çizimler" bölümü eklenir: efekti sabit resimle geçiştirmeden aynı
-gölgelendiriciler ve ölçülen değerlerle yeniden kurması istenir. `capture/check.mjs` da masaüstü
-genişliğinde fareyi aynı konumlara götürür ve her konumda aynı bölgeyi orijinalle karşılaştırır
-(raporda "Canlı çizimler" tablosu).
+A "Canlı çizimler" (Live drawings) section is added to the Claude Code prompt: it asks Claude to rebuild the effect with the same
+shaders and measured values instead of settling for a static image. `capture/check.mjs` also moves the mouse
+to the same positions at desktop width and compares the same region with the original at each position
+("Canlı çizimler" table in the report).
 
-Sınırlar:
-- Değerleri hesaplayan JavaScript kaydedilmez, ölçümlerden çıkarılır.
-- Worker içindeki OffscreenCanvas ve başka kökenden iframe'ler kayda girmez.
-- Doğrusal olmayan tepkiler yaklaşıktır.
-- Kayıt sırasında sekme bir kez yeniden yüklenir.
+Limits:
+- The JavaScript that computes the values is not recorded; it is inferred from the measurements.
+- OffscreenCanvas inside workers and cross-origin iframes are not recorded.
+- Nonlinear responses are approximate.
+- The tab is reloaded once during recording.
 
-### Claude Code ile yeniden kur
+### Rebuild with Claude Code
 
-Dondurulmuş klon birebirdir ama düzenlenemez: içinde sitenin küçültülmüş CSS'i durur ve
-JavaScript'i yoktur. Temiz, düzenlenebilir bir kaynak kod için görüntüleyicide teknoloji
-seçilir ve **Prompt'u kopyala** düğmesine basılır. Seçenekler: saf HTML+CSS, React+Vite+Tailwind,
-Next.js+Tailwind, Astro. Aynı prompt ZIP'te `PROMPT.md` olarak da gelir (`lib/clone-prompt.js`):
+The frozen clone is exact but not editable: it contains the site's minified CSS
+and has no JavaScript. For clean, editable source code, a technology
+is chosen in the viewer and the **Prompt'u kopyala** (Copy prompt) button is pressed. Options: plain HTML+CSS, React+Vite+Tailwind,
+Next.js+Tailwind, Astro. The same prompt also comes in the ZIP as `PROMPT.md` (`lib/clone-prompt.js`):
 
 ```
 unzip site-klon.zip -d site && cd site
 claude "$(cat PROMPT.md)"
 ```
 
-Prompt, Craft Anything'in builder talimatı örnek alınarak yazıldı:
+The prompt was written using Craft Anything's builder instruction as a model:
 
-- Klasörde ne olduğunu ve neyin hangi değer için kaynak olduğunu söyler.
-- Değerlerin `capture.json`'dan birebir alınmasını, aynı fontların ve aynı kırılma noktalarının
-  kullanılmasını, telefonda yana kaymamasını ister.
-- Minified CSS'in yapıştırılmamasını ister.
-- Sayfanın özetini verir: tasarım değerleri, genişlik başına düzen tablosu ve bölüm listesi.
-- Bir çalışma döngüsü tanımlar.
+- It says what is in the folder and which file is the source for which value.
+- It asks for values to be taken exactly from `capture.json`, the same fonts and the same breakpoints to be
+  used, and no sideways shift on phones.
+- It asks for the minified CSS not to be pasted.
+- It gives a summary of the page: design values, a per-width layout table and the section list.
+- It defines a working loop.
 
-Döngünün aracı ZIP'teki **`capture/check.mjs`**: Katman'ın ölçüm ve karşılaştırma kodunun
-aynısı, Playwright ile. Claude Code her turda şunu çalıştırır:
+The loop's tool is **`capture/check.mjs`** in the ZIP: the very same measurement and comparison code as Katman's,
+with Playwright. In each round Claude Code runs this:
 
 ```
-npm i -D playwright            # bir kez; Google Chrome yoksa: npx playwright install chromium
+npm i -D playwright            # once; if Google Chrome is missing: npx playwright install chromium
 node capture/check.mjs http://localhost:4173
 ```
 
-Araç kurulan siteyi 1440 / 768 / 390 px'te orijinalle aynı yöntemle ölçer. Sonuçları
-`checks/report.md` dosyasına yazar: düzen ve algısal benzerlik, farklar (yazı boyutları,
-bölüm iç boşluğu/aralığı/yüksekliği, satır başına öğe, yana taşma) ve sayfa hataları.
-Ayrıca `checks/build-<w>.png` ve `checks/diff-<w>.png` görüntülerini üretir.
-Prompt'taki hedef: her genişlikte en az %95 benzerlik, en fazla 6 tur.
-`KATMAN_CHROME=/yol/chrome` ile başka bir tarayıcı da verilebilir.
+The tool measures the built site at 1440 / 768 / 390 px with the same method as the original. It writes the results to
+`checks/report.md`: layout and perceptual similarity, differences (font sizes,
+section padding/gap/height, items per row, sideways overflow) and page errors.
+It also produces `checks/build-<w>.png` and `checks/diff-<w>.png` images.
+The target in the prompt: at least 95% similarity at every width, at most 6 rounds.
+Another browser can be supplied with `KATMAN_CHROME=/path/chrome`.
 
-**İzin:** Klonlama `debugger` iznini kullanır. Bu izin isteğe bağlı yapılamadığı için kurulumda
-"sayfa hata ayıklayıcı arka ucuna erişme" uyarısı görünür. Hata ayıklayıcı yalnızca klonlama
-ve karşılaştırma sırasında bağlanır; diğer yakalama modları onu kullanmaz. Sekmede DevTools
-açıksa klonlama başlamaz.
+**Permission:** Cloning uses the `debugger` permission. Since this permission cannot be made optional, the install shows
+the warning "access the page debugger backend". The debugger is attached only during cloning
+and comparison; the other capture modes do not use it. If DevTools is open
+in the tab, cloning does not start.
 
-**Klonun sınırları:**
+**Limits of the clone:**
 
-- Klon bir anlık görüntüdür; sitenin JavaScript'i çalışmaz. Menüler, karuseller, sekmeler ve
-  sayfa içi uygulamalar yakalandıkları durumda kalır.
-- Korunanlar: CSS hover/focus durumları, medya sorguları, CSS animasyonları. Korunmayanlar:
-  betikle yapılan animasyonlar (GSAP vb.).
-- Betiğin o anki genişliğe göre yazdığı satır içi stiller yalnızca yakalandığı genişlikte doğrudur.
-  Karşılaştırma bu tür farkları tablet/telefon puanında gösterir.
-- `srcset` kaldırılır; görsel, yakalama anındaki seçime sabitlenir.
-- Kopyalanmayanlar: yalnızca JS `FontFace` API'siyle eklenen fontlar, iframe'lerin içi (canlı
-  yüklenir), WebGL canvas'ları (çizim tamponu korunmuyorsa boş kalır).
-- Başkasının sitesinin kopyası kişisel inceleme ve arşiv içindir; yayınlamak telif hakkını ihlal edebilir.
+- The clone is a snapshot; the site's JavaScript does not run. Menus, carousels, tabs and
+  in-page apps stay in the state in which they were captured.
+- Preserved: CSS hover/focus states, media queries, CSS animations. Not preserved:
+  script-driven animations (GSAP etc.).
+- Inline styles that a script writes according to the current width are correct only at the width where they were captured.
+  The comparison shows such differences in the tablet/phone score.
+- `srcset` is removed; the image is pinned to the selection at capture time.
+- Not copied: fonts added only via the JS `FontFace` API, the inside of iframes (loaded
+  live), WebGL canvases (left blank if the drawing buffer is not preserved).
+- A copy of someone else's site is for personal study and archiving; publishing it may infringe copyright.
 
-## Nasıl çalışır
+## How it works
 
 ```
 popup / kısayol ──► background.js (service worker)
@@ -266,31 +265,30 @@ popup / kısayol ──► background.js (service worker)
                  viewer/viewer.html?id=…  ── render.js ile yeniden çiz
 ```
 
-`html.to.design` aynı işi `chrome.debugger` (CDP: `DOM.getBoxModel`,
-`CSS.getPlatformFontsForNode`…) ile yapıyor. Katman bilinçli olarak **debugger izni
-istemez**: geometri `getBoundingClientRect` / `Range.getClientRects` ile, stiller
-`getComputedStyle` ile okunur. Bunun bedeli, sözde öğelerin ve liste işaretlerinin
-konumunun yaklaşık olmasıdır (`approximate: true`).
+`html.to.design` does the same job with `chrome.debugger` (CDP: `DOM.getBoxModel`,
+`CSS.getPlatformFontsForNode`…). Katman deliberately **does not ask for the debugger permission**:
+geometry is read with `getBoundingClientRect` / `Range.getClientRects`, styles
+with `getComputedStyle`. The cost of this is that the positions of pseudo-elements and list markers
+are approximate (`approximate: true`).
 
-Önemli ayrıntılar:
+Important details:
 
-- **Metin**: Satır içi akışta birden fazla satıra yayılan metin düğümleri, karakter
-  dikdörtgenleri üzerinde ikili arama yapılarak satır satır ayrı katmanlara bölünür
-  (`lineGroup` ortak kimliği). Bloğun tek içeriği olan paragraflar, tek ve çok satırlı
-  bir katman olarak kalır. Açık bir `line-height` varsa kutu yarım boşluk (half-leading)
-  kadar düzeltilir.
-- **Renkler**: `oklch()`, `color()`, `lab()` gibi biçimler 1×1 canvas'a boyanıp sRGB'ye indirgenir.
-- **Satır içi öğeler**: Kutusu olmayan `<span>`, `<a>` ve benzerleri katman üretmez; çocukları üst çerçeveye aktarılır.
-- **SVG**: `currentColor` çözümlenmiş renge sabitlenir. Görüntüleyicide `<img>` ile
-  gösterilir, böylece sayfadan gelen betikler eklenti kökeninde çalışamaz.
-- Aynı kökenli iframe'ler ve açık shadow DOM içeriği gezilir. Başka alan adındaki iframe'ler yer tutucu olarak kalır.
+- **Text**: Text nodes that span multiple lines in inline flow are split into separate layers line by line
+  by binary search over character rectangles (shared `lineGroup` id). Paragraphs that are the block's only content stay as a single
+  multi-line layer. If there is an explicit `line-height`, the box is corrected
+  by the half-leading.
+- **Colors**: Formats such as `oklch()`, `color()`, `lab()` are painted onto a 1×1 canvas and reduced to sRGB.
+- **Inline elements**: `<span>`, `<a>` and the like that have no box produce no layer; their children are passed up to the parent frame.
+- **SVG**: `currentColor` is pinned to the resolved color. In the viewer it is
+  shown with `<img>`, so scripts from the page cannot run in the extension's origin.
+- Same-origin iframes and open shadow DOM content are traversed. Iframes on other domains stay as placeholders.
 
-## `katman.design/1` şeması (özet)
+## `katman.design/1` schema (summary)
 
 ```jsonc
 {
   "schema": "katman.design/1",
-  "coordinateSpace": "parent",          // x/y üst düğüme göre
+  "coordinateSpace": "parent",          // x/y relative to the parent node
   "source": { "url", "title", "capturedAt", "mode": "full|selection",
               "viewport": { "width", "height", "devicePixelRatio" }, "scroll", "colorScheme",
               "viewportScreenshot"? },
@@ -324,32 +322,32 @@ Node = {
 }
 ```
 
-Alan adları, ileride bir Figma eklentisinin bu JSON'u `figma.createFrame()` /
-`createText()` çağrılarına doğrudan eşleyebileceği şekilde Figma API'sine yakın seçildi.
+The field names were chosen to be close to the Figma API, so that a future Figma plugin can map this JSON
+directly onto `figma.createFrame()` / `createText()` calls.
 
-## Bilinen sınırlamalar
+## Known limitations
 
-- Yalnızca sayfa için yüklenmiş web fontları adlarıyla kaydedilir; görüntüleyici bu
-  fontlara sahip değilse metin genişlikleri biraz farklı görünebilir.
-- `counter()` / `attr()` içerikli ve `position: fixed` sözde öğeler atlanır.
-- 3B dönüşümler yalnızca CSS metni olarak saklanır. Dönüştürülmüş bir üst öğenin
-  çocuklarının konumu yaklaşıktır.
-- Bir yakalama en fazla 20.000 katman içerir (`stats.truncated`).
-- Chrome iç sayfaları (`chrome://`) ve Web Mağazası yakalanamaz.
-- Hareket kaydı: kayıt başladıktan sonra DOM'a eklenen öğeler anlık görüntüde olmadığından
-  yeniden oynatılamaz (yalnızca analizde görünür). Yeniden oynatma 2B'dir; `matrix3d`'nin
-  perspektifi atılır. En fazla 1.500 öğe izlenir.
-- WebGL shader'ları, Three.js sahnesi ve Rive state machine iç durumu okunmaz; bunlar için
-  `.glb`/`.riv` dosyaları ve sekme videosu alınır.
-- Sekme videosu, eklenti o sekmede popup ya da kısayolla çağrıldığında başlatılabilir
-  (`tabCapture` kuralı). Sekme arka plana geçerse video kareleri durur.
+- Only web fonts loaded for the page are recorded, by name; if the viewer does not have these
+  fonts, text widths may look slightly different.
+- Pseudo-elements with `counter()` / `attr()` content and with `position: fixed` are skipped.
+- 3D transforms are stored only as CSS text. The positions of the children
+  of a transformed parent are approximate.
+- A capture contains at most 20,000 layers (`stats.truncated`).
+- Chrome internal pages (`chrome://`) and the Web Store cannot be captured.
+- Motion recording: elements added to the DOM after the recording starts are not in the snapshot, so they
+  cannot be replayed (they appear only in the analysis). Replay is 2D; the perspective of `matrix3d`
+  is dropped. At most 1,500 elements are tracked.
+- WebGL shaders, the Three.js scene and the internal state of Rive state machines are not read; for these,
+  the `.glb`/`.riv` files and the tab video are taken.
+- Tab video can be started when the extension is invoked on that tab via the popup or the shortcut
+  (`tabCapture` rule). If the tab goes to the background, the video frames stop.
 
-## Sorumlu kullanım
+## Responsible use
 
-Katman, başkalarının sitelerini yakalayıp kopyalayabilir. Yalnızca sahibi olduğunuz ya da
-izin aldığınız içerikte kullanın; telif hakkı ve site kullanım koşullarına uymak size aittir.
-Yazarlar kötüye kullanımdan sorumlu değildir.
+Katman can capture and copy other people's sites. Use it only on content you own or have
+permission for; complying with copyright and the site's terms of use is your responsibility.
+The authors are not responsible for misuse.
 
-## Lisans
+## License
 
 [MIT](LICENSE)
