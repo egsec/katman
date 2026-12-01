@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Katman Klon</title>
+  <link rel="icon" href="../icons/32.png" />
+  <link rel="stylesheet" href="clone.css" />
+</head>
+<body>
+  <header class="bar">
+    <img src="../icons/32.png" width="20" height="20" alt="" />
+    <div class="doc-title">
+      <strong id="title">Yükleniyor…</strong>
+      <span class="sub"><a id="url" target="_blank" rel="noreferrer noopener"></a> · <span id="stats"></span></span>
+    </div>
+    <div class="tools">
+      <button id="open-clone" title="Klonu yeni sekmede tam sayfa olarak aç">Klonu tam sayfa aç</button>
+      <button id="dl-zip" class="primary">ZIP indir</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="center">
+      <div class="controls">
+        <div class="seg" id="widths" role="tablist" aria-label="Ekran"></div>
+        <div class="seg" id="modes" role="tablist" aria-label="Görünüm">
+          <button data-mode="side" class="on">Yan yana</button>
+          <button data-mode="slider">Kaydırarak karşılaştır</button>
+          <button data-mode="diff">Farkları göster</button>
+          <button data-mode="live">Canlı klon</button>
+        </div>
+        <label class="slider-wrap" id="slider-wrap" hidden>Orijinal <input type="range" id="slider" min="0" max="100" value="50" /> Klon</label>
+      </div>
+      <p class="mode-hint" id="mode-hint"></p>
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <aside class="side">
+      <!-- 1. Sonuç -->
+      <div class="card result">
+        <div class="score-row">
+          <div class="big" id="score-big">—</div>
+          <button id="recompare" class="link" title="Klonu orijinalle yeniden ölç">Yeniden ölç</button>
+        </div>
+        <p class="verdict" id="verdict">Karşılaştırma bekleniyor.</p>
+        <div id="per-width" class="per-width"></div>
+      </div>
+
+      <!-- 2. Sonraki adım -->
+      <h3>Bu klonla ne yapabilirsiniz?</h3>
+      <div class="card">
+        <h4>Çevrimdışı kopya</h4>
+        <p class="muted small">Sayfa ve tüm dosyaları tek bir ZIP'te. İnternet olmadan açılır; sitenin JavaScript'i çalışmaz, menüler ve karuseller olduğu gibi donar.</p>
+        <button id="dl-zip-2">ZIP indir</button>
+      </div>
+      <div class="card">
+        <h4>Düzenlenebilir koda çevir <span class="tag">Claude Code</span></h4>
+        <p class="muted small">Claude Code siteyi seçtiğiniz teknolojiyle temiz kodla yeniden kurar, sonra orijinale göre ölçüp farkları düzeltir.</p>
+        <label class="field">Teknoloji <select id="stack"></select></label>
+        <ol class="steps small">
+          <li>ZIP'i indirip bir klasöre açın (içinde hazır prompt var).</li>
+          <li>O klasörde terminali açıp şunu çalıştırın:
+            <div class="cmd"><code id="cmd">claude "$(cat PROMPT.md)"</code><button id="copy-cmd" class="link">Kopyala</button></div>
+          </li>
+        </ol>
+        <div class="cc-actions">
+          <button id="dl-zip-3" class="primary">ZIP'i indir</button>
+          <button id="copy-prompt">Prompt'u kopyala</button>
+        </div>
+        <button id="show-prompt" class="link">Prompt'u göster</button>
+        <pre id="prompt-view" class="prompt-view" hidden></pre>
+      </div>
+
+      <!-- 3. Ayrıntılar -->
+      <details id="diff-box">
+        <summary>Farklar <span id="diff-count" class="count"></span></summary>
+        <ul id="diffs" class="list"></ul>
+      </details>
+      <details id="gl-box" hidden>
+        <summary>Canlı çizimler (WebGL) <span id="gl-count" class="count"></span></summary>
+        <div id="gl" class="small"></div>
+      </details>
+      <details>
+        <summary>Tasarım özeti</summary>
+        <div id="design"></div>
+      </details>
+      <details>
+        <summary>Dosyalar ve sınırlar</summary>
+        <div id="files" class="muted small"></div>
+        <ul id="limits" class="list muted"></ul>
+      </details>
+    </aside>
+  </main>
+
+  <p id="toast" role="status" hidden></p>
+  <script type="module" src="clone.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Katman",
+  "version": "0.3.0",
+  "description": "Herhangi bir web sayfasını yakalayıp katmanlı tasarım verisine (JSON) dönüştürür, hareketleri kaydeder ve siteyi yapay zekâsız, yerelde çalışan birebir bir kopyaya (ZIP) çevirir.",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": {
+    "capture-full": {
+      "description": "Tüm sayfayı yakala",
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      }
+    },
+    "capture-selection": {
+      "description": "Bir öğe seçip yakala",
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      }
+    },
+    "capture-motion": {
+      "description": "Hareket kaydını başlat / durdur",
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      }
+    },
+    "capture-clone": {
+      "description": "Siteyi klonla (ZIP + karşılaştırma)",
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      }
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "unlimitedStorage",
+    "tabCapture",
+    "offscreen",
+    "debugger"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Katman</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../icons/32.png" width="22" height="22" alt="" />
+    <div>
+      <h1>Katman</h1>
+      <span class="sub">Siteleri birebir klonla</span>
+    </div>
+  </header>
+
+  <!-- Ana iş: bu sayfayı klonla -->
+  <section class="hero" id="hero">
+    <div class="page" id="page">
+      <img id="page-icon" alt="" width="16" height="16" hidden />
+      <div class="page-text">
+        <strong id="page-title">…</strong>
+        <span id="page-host"></span>
+      </div>
+    </div>
+    <button id="clone" class="primary big">
+      <span>Bu sayfayı klonla</span><kbd id="kbd-clone">Alt+Shift+C</kbd>
+    </button>
+    <p class="hint" id="clone-hint">Genellikle 15–60 saniye sürer (3B sahneli sitelerde daha uzun). Bu sırada sekmeyi kapatmayın; üstte bir “hata ayıklanıyor” çubuğu görünmesi normaldir.</p>
+    <p class="hint tip"><b>İpucu:</b> Site açılışta bir giriş ekranı gösteriyorsa (“tıkla”, ses izni, çerez onayı), önce içeri girin, sonra klonlayın. Katman sayfayı o anki hâliyle kaydeder.</p>
+  </section>
+
+  <!-- Klonlanırken -->
+  <section class="progress" id="progress" hidden>
+    <div class="progress-head">
+      <strong>Klonlanıyor…</strong>
+      <span id="progress-time" class="muted"></span>
+    </div>
+    <div class="bar"><span id="progress-bar"></span></div>
+    <ol id="progress-steps"></ol>
+    <p class="hint">Bitince klon yeni sekmede açılır. Bu pencereyi kapatabilirsiniz.</p>
+  </section>
+
+  <p id="status" role="status" hidden></p>
+
+  <!-- İlk kullanımda: ne olacak? -->
+  <section class="how" id="how" hidden>
+    <h2>Nasıl çalışır?</h2>
+    <ol>
+      <li><b>Klonla.</b> Sayfa, internetsiz de açılan birebir bir kopyaya çevrilir.</li>
+      <li><b>Karşılaştır.</b> Kopya masaüstü, tablet ve telefonda orijinalle ölçülür; ne kadar aynı olduğunu % olarak görürsünüz.</li>
+      <li><b>Kullan.</b> ZIP'i indirin ya da Claude Code'a verip düzenlenebilir koda çevirin.</li>
+    </ol>
+    <p class="hint">Yapay zekâ kullanılmaz; her şey bu bilgisayarda olur.</p>
+  </section>
+
+  <section class="list-wrap">
+    <h2>Klonlarım</h2>
+    <ul id="clones"><li class="empty">Henüz klon yok.</li></ul>
+  </section>
+
+  <!-- Eski/deneysel araçlar: kod korunur, ana ekranda görünmez -->
+  <details id="advanced">
+    <summary>Gelişmiş araçlar</summary>
+    <p class="hint">Tasarım verisi (Figma benzeri JSON) ve animasyon kaydı. Klonlama için gerekmez.</p>
+    <div class="actions">
+      <button id="full">
+        <span>Tasarım verisi: tüm sayfa</span><kbd id="kbd-full">Alt+Shift+K</kbd>
+      </button>
+      <button id="selection">
+        <span>Tasarım verisi: bir öğe seç</span><kbd id="kbd-selection">Alt+Shift+L</kbd>
+      </button>
+      <button id="motion">
+        <span id="motion-label">Animasyonları kaydet</span><kbd id="kbd-motion">Alt+Shift+M</kbd>
+      </button>
+    </div>
+    <fieldset>
+      <label><input type="checkbox" id="autoScroll" /> Önce sayfayı kaydır (tembel yüklenen içerik)</label>
+      <label><input type="checkbox" id="embedImages" /> Görselleri JSON'a göm</label>
+      <label class="indent"><input type="checkbox" id="crossOriginImages" /> <span>Başka alan adlarındaki görselleri de indir <small>(site erişim izni ister)</small></span></label>
+      <label><input type="checkbox" id="recordVideo" /> <span>Animasyon kaydında sekme videosunu da al <small>(canvas, WebGL ve Rive için)</small></span></label>
+    </fieldset>
+    <h2>Son yakalamalar</h2>
+    <ul id="recent"><li class="empty">Henüz yakalama yok.</li></ul>
+  </details>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Katman Görüntüleyici</title>
+  <link rel="icon" href="../icons/32.png" />
+  <link rel="stylesheet" href="viewer.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="doc-title">
+      <strong id="title">Yükleniyor…</strong>
+      <a id="url" target="_blank" rel="noreferrer noopener"></a>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <label class="toggle" id="compare-wrap" hidden><input type="checkbox" id="compare" /> Aslıyla karşılaştır</label>
+      <div class="zoom">
+        <button id="zoom-out" title="Uzaklaş">−</button>
+        <button id="zoom-fit" title="Sığdır"><span id="zoom-label">100%</span></button>
+        <button id="zoom-in" title="Yakınlaş">+</button>
+      </div>
+      <button id="dl-json" class="primary">JSON indir</button>
+      <button id="dl-css">Token CSS</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="layers">
+      <div class="panel-head">
+        <span>Katmanlar</span>
+        <input id="filter" type="search" placeholder="Ara…" />
+      </div>
+      <div id="tree" class="tree" role="tree"></div>
+    </aside>
+
+    <div class="center">
+      <section id="stage" class="stage">
+        <div id="world" class="world">
+          <div id="canvas" class="canvas"></div>
+          <img id="shot" class="shot" alt="" hidden />
+          <div id="hl-hover" class="hl hover" hidden></div>
+          <div id="hl-sel" class="hl sel" hidden></div>
+        </div>
+      </section>
+      <div id="timeline" class="timeline" hidden>
+        <button id="tl-play" title="Oynat / duraklat (Boşluk)">▶</button>
+        <span id="tl-time" class="tl-time">0.00 / 0.00 sn</span>
+        <div class="tl-track">
+          <canvas id="tl-chart"></canvas>
+          <input id="tl-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Zaman" />
+        </div>
+        <select id="tl-speed" title="Hız">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+        <label class="toggle" id="tl-video-wrap" hidden><input type="checkbox" id="tl-video" /> Video</label>
+        <label class="toggle"><input type="checkbox" id="tl-cursor" checked /> İmleç</label>
+        <label class="toggle"><input type="checkbox" id="tl-follow" checked /> Takip</label>
+      </div>
+    </div>
+
+    <aside class="inspector">
+      <nav class="tabs">
+        <button data-tab="props" class="on">Özellikler</button>
+        <button data-tab="tokens">Token'lar</button>
+        <button data-tab="motion" hidden>Hareket</button>
+        <button data-tab="info">Yakalama</button>
+      </nav>
+      <div id="tab-props" class="tab"><p class="muted">Tuvalde ya da katman listesinde bir öğe seçin.</p></div>
+      <div id="tab-tokens" class="tab" hidden></div>
+      <div id="tab-motion" class="tab" hidden></div>
+      <div id="tab-info" class="tab" hidden></div>
+    </aside>
+  </main>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
